@@ -1,0 +1,1425 @@
+{
+  "info": {
+    "name": "Inventory Management System API",
+    "description": "Complete API documentation for enterprise inventory management backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Password123!\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{refresh_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/refresh",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "refresh"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oldPassword\": \"OldPassword123!\",\n  \"newPassword\": \"NewPassword123!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/change-password",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "change-password"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "me"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@example.com\",\n  \"password\": \"Password123!\",\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Smith\",\n  \"role\": \"user\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users?page=1&limit=20&search=john",
+              "host": ["{{base_url}}"],
+              "path": ["users"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "search",
+                  "value": "john"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": ["{{base_url}}"],
+              "path": ["users", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Updated\",\n  \"email\": \"john@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": ["{{base_url}}"],
+              "path": ["users", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": ["{{base_url}}"],
+              "path": ["users", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/:id/status",
+              "host": ["{{base_url}}"],
+              "path": ["users", ":id", "status"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Roles",
+      "item": [
+        {
+          "name": "Create Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"warehouse_manager\",\n  \"description\": \"Manages warehouse operations\",\n  \"permissions\": [\"inventory:read\", \"inventory:write\", \"orders:read\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/roles",
+              "host": ["{{base_url}}"],
+              "path": ["roles"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/roles",
+              "host": ["{{base_url}}"],
+              "path": ["roles"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Role by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/roles/:id",
+              "host": ["{{base_url}}"],
+              "path": ["roles", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated warehouse manager role\",\n  \"permissions\": [\"inventory:read\", \"inventory:write\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/roles/:id",
+              "host": ["{{base_url}}"],
+              "path": ["roles", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Role",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/roles/:id",
+              "host": ["{{base_url}}"],
+              "path": ["roles", ":id"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"CLOTH-001\",\n  \"name\": \"Premium Cotton T-Shirt\",\n  \"description\": \"High quality cotton t-shirt\",\n  \"barcode\": \"1234567890123\",\n  \"category\": \"category_id\",\n  \"brand\": \"brand_id\",\n  \"pricing\": {\n    \"cost\": 100,\n    \"selling\": 250,\n    \"wholesale\": 180\n  },\n  \"reorderLevel\": 50\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/products",
+              "host": ["{{base_url}}"],
+              "path": ["products"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products?page=1&limit=20&category=clothes",
+              "host": ["{{base_url}}"],
+              "path": ["products"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "category",
+                  "value": "clothes"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/:id",
+              "host": ["{{base_url}}"],
+              "path": ["products", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Premium Cotton T-Shirt Updated\",\n  \"pricing\": {\n    \"cost\": 110,\n    \"selling\": 260,\n    \"wholesale\": 190\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/products/:id",
+              "host": ["{{base_url}}"],
+              "path": ["products", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/:id",
+              "host": ["{{base_url}}"],
+              "path": ["products", ":id"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"T-Shirts\",\n  \"description\": \"Cotton and blended t-shirts\",\n  \"slug\": \"t-shirts\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/categories",
+              "host": ["{{base_url}}"],
+              "path": ["categories"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categories",
+              "host": ["{{base_url}}"],
+              "path": ["categories"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Category by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categories/:id",
+              "host": ["{{base_url}}"],
+              "path": ["categories", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"T-Shirts Updated\",\n  \"description\": \"All types of t-shirts\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/categories/:id",
+              "host": ["{{base_url}}"],
+              "path": ["categories", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categories/:id",
+              "host": ["{{base_url}}"],
+              "path": ["categories", ":id"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Brands",
+      "item": [
+        {
+          "name": "Create Brand",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Premium Threads\",\n  \"description\": \"Premium clothing brand\",\n  \"contactEmail\": \"info@premiumthreads.com\",\n  \"contactPhone\": \"+1-800-123-4567\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/brands",
+              "host": ["{{base_url}}"],
+              "path": ["brands"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Brands",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/brands",
+              "host": ["{{base_url}}"],
+              "path": ["brands"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Brand by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/brands/:id",
+              "host": ["{{base_url}}"],
+              "path": ["brands", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Brand",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Premium clothing and accessories brand\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/brands/:id",
+              "host": ["{{base_url}}"],
+              "path": ["brands", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Brand",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/brands/:id",
+              "host": ["{{base_url}}"],
+              "path": ["brands", ":id"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "item": [
+        {
+          "name": "Create Supplier",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cotton Mills Ltd\",\n  \"contactPerson\": \"John Supplier\",\n  \"email\": \"supplier@cottonmills.com\",\n  \"phone\": \"+1-800-555-0001\",\n  \"address\": \"123 Mill Street\",\n  \"city\": \"Manchester\",\n  \"paymentTerms\": 30,\n  \"creditLimit\": 100000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/suppliers",
+              "host": ["{{base_url}}"],
+              "path": ["suppliers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Suppliers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/suppliers?page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["suppliers"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Supplier by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/suppliers/:id",
+              "host": ["{{base_url}}"],
+              "path": ["suppliers", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Supplier",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentTerms\": 45,\n  \"creditLimit\": 150000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/suppliers/:id",
+              "host": ["{{base_url}}"],
+              "path": ["suppliers", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Supplier",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/suppliers/:id",
+              "host": ["{{base_url}}"],
+              "path": ["suppliers", ":id"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fashion Retail Store\",\n  \"type\": \"retail\",\n  \"contactPerson\": \"Jane Retail\",\n  \"email\": \"jane@fashionstore.com\",\n  \"phone\": \"+1-800-777-0001\",\n  \"address\": \"456 Retail Street\",\n  \"city\": \"New York\",\n  \"creditLimit\": 50000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/customers",
+              "host": ["{{base_url}}"],
+              "path": ["customers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/customers?page=1&limit=20&type=retail",
+              "host": ["{{base_url}}"],
+              "path": ["customers"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "type",
+                  "value": "retail"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/customers/:id",
+              "host": ["{{base_url}}"],
+              "path": ["customers", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"creditLimit\": 75000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/customers/:id",
+              "host": ["{{base_url}}"],
+              "path": ["customers", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Customer",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/customers/:id",
+              "host": ["{{base_url}}"],
+              "path": ["customers", ":id"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Warehouses",
+      "item": [
+        {
+          "name": "Create Warehouse",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Main Warehouse\",\n  \"location\": \"New York\",\n  \"address\": \"789 Warehouse Ave\",\n  \"capacity\": 50000,\n  \"manager\": \"warehouse_manager_id\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/warehouses",
+              "host": ["{{base_url}}"],
+              "path": ["warehouses"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Warehouses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/warehouses?page=1&limit=20&search=",
+              "host": ["{{base_url}}"],
+              "path": ["warehouses"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" },
+                { "key": "search", "value": "" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Warehouse by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/warehouses/:id",
+              "host": ["{{base_url}}"],
+              "path": ["warehouses", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Warehouse",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Main Warehouse Updated\",\n  \"capacity\": 60000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/warehouses/:id",
+              "host": ["{{base_url}}"],
+              "path": ["warehouses", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Warehouse",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/warehouses/:id",
+              "host": ["{{base_url}}"],
+              "path": ["warehouses", ":id"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "Create Inventory",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product\": \"product_id\",\n  \"warehouse\": \"warehouse_id\",\n  \"quantity\": 100,\n  \"reorderLevel\": 20\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/inventory",
+              "host": ["{{base_url}}"],
+              "path": ["inventory"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Inventory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/inventory?page=1&limit=20&warehouse=warehouse_id&product=product_id",
+              "host": ["{{base_url}}"],
+              "path": ["inventory"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "warehouse",
+                  "value": "warehouse_id"
+                },
+                {
+                  "key": "product",
+                  "value": "product_id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/inventory/:id",
+              "host": ["{{base_url}}"],
+              "path": ["inventory", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Inventory",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 150,\n  \"reorderLevel\": 25\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/inventory/:id",
+              "host": ["{{base_url}}"],
+              "path": ["inventory", ":id"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Inventory",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/inventory/:id",
+              "host": ["{{base_url}}"],
+              "path": ["inventory", ":id"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Purchases",
+      "item": [
+        { "name": "Create Purchase Order", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"supplier\": \"supplier_id\",\n  \"warehouse\": \"warehouse_id\",\n  \"items\": [{\n    \"product\": \"product_id\",\n    \"quantity\": 50,\n    \"unitCost\": 10\n  }],\n  \"expectedDelivery\": \"2025-03-01\",\n  \"notes\": \"Urgent order\"\n}" }, "url": { "raw": "{{base_url}}/purchases", "host": ["{{base_url}}"], "path": ["purchases"] } }, "response": [] },
+        { "name": "Get All Purchase Orders", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/purchases?page=1&limit=20&status=&supplier=", "host": ["{{base_url}}"], "path": ["purchases"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }, { "key": "status", "value": "" }, { "key": "supplier", "value": "" }] } }, "response": [] },
+        { "name": "Get Purchase Order by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/purchases/:id", "host": ["{{base_url}}"], "path": ["purchases", ":id"] } }, "response": [] },
+        { "name": "Update Purchase Order", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"confirmed\",\n  \"notes\": \"Updated notes\"\n}" }, "url": { "raw": "{{base_url}}/purchases/:id", "host": ["{{base_url}}"], "path": ["purchases", ":id"] } }, "response": [] },
+        { "name": "Delete Purchase Order", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/purchases/:id", "host": ["{{base_url}}"], "path": ["purchases", ":id"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Sales",
+      "item": [
+        { "name": "Create Sales Order", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"customer\": \"customer_id\",\n  \"items\": [{\n    \"product\": \"product_id\",\n    \"quantity\": 5,\n    \"unitPrice\": 25\n  }],\n  \"notes\": \"Rush delivery\"\n}" }, "url": { "raw": "{{base_url}}/sales", "host": ["{{base_url}}"], "path": ["sales"] } }, "response": [] },
+        { "name": "Get All Sales Orders", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/sales?page=1&limit=20&status=&customer=", "host": ["{{base_url}}"], "path": ["sales"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }, { "key": "status", "value": "" }, { "key": "customer", "value": "" }] } }, "response": [] },
+        { "name": "Get Sales Order by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/sales/:id", "host": ["{{base_url}}"], "path": ["sales", ":id"] } }, "response": [] },
+        { "name": "Update Sales Order", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"processing\"\n}" }, "url": { "raw": "{{base_url}}/sales/:id", "host": ["{{base_url}}"], "path": ["sales", ":id"] } }, "response": [] },
+        { "name": "Delete Sales Order", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/sales/:id", "host": ["{{base_url}}"], "path": ["sales", ":id"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Stock Transfers",
+      "item": [
+        { "name": "Create Stock Transfer", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"fromWarehouse\": \"warehouse_id\",\n  \"toWarehouse\": \"warehouse_id\",\n  \"product\": \"product_id\",\n  \"quantity\": 20,\n  \"notes\": \"Restock\"\n}" }, "url": { "raw": "{{base_url}}/stock-transfers", "host": ["{{base_url}}"], "path": ["stock-transfers"] } }, "response": [] },
+        { "name": "Get All Stock Transfers", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/stock-transfers?page=1&limit=20", "host": ["{{base_url}}"], "path": ["stock-transfers"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }, "response": [] },
+        { "name": "Get Stock Transfer by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/stock-transfers/:id", "host": ["{{base_url}}"], "path": ["stock-transfers", ":id"] } }, "response": [] },
+        { "name": "Update Stock Transfer", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"in_transit\"\n}" }, "url": { "raw": "{{base_url}}/stock-transfers/:id", "host": ["{{base_url}}"], "path": ["stock-transfers", ":id"] } }, "response": [] },
+        { "name": "Delete Stock Transfer", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/stock-transfers/:id", "host": ["{{base_url}}"], "path": ["stock-transfers", ":id"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Stock Adjustments",
+      "item": [
+        { "name": "Create Stock Adjustment", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"warehouse\": \"warehouse_id\",\n  \"product\": \"product_id\",\n  \"quantity\": -5,\n  \"reason\": \"damaged\",\n  \"notes\": \"Damaged in storage\"\n}" }, "url": { "raw": "{{base_url}}/stock-adjustments", "host": ["{{base_url}}"], "path": ["stock-adjustments"] } }, "response": [] },
+        { "name": "Get All Stock Adjustments", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/stock-adjustments?page=1&limit=20", "host": ["{{base_url}}"], "path": ["stock-adjustments"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }, "response": [] },
+        { "name": "Get Stock Adjustment by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/stock-adjustments/:id", "host": ["{{base_url}}"], "path": ["stock-adjustments", ":id"] } }, "response": [] },
+        { "name": "Update Stock Adjustment", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"notes\": \"Updated notes\"\n}" }, "url": { "raw": "{{base_url}}/stock-adjustments/:id", "host": ["{{base_url}}"], "path": ["stock-adjustments", ":id"] } }, "response": [] },
+        { "name": "Delete Stock Adjustment", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/stock-adjustments/:id", "host": ["{{base_url}}"], "path": ["stock-adjustments", ":id"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "item": [
+        { "name": "Create Invoice", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"customer\": \"customer_id\",\n  \"salesOrder\": \"sales_order_id\",\n  \"items\": [{\n    \"product\": \"product_id\",\n    \"quantity\": 2,\n    \"unitPrice\": 30\n  }],\n  \"dueDate\": \"2025-03-15\"\n}" }, "url": { "raw": "{{base_url}}/invoices", "host": ["{{base_url}}"], "path": ["invoices"] } }, "response": [] },
+        { "name": "Get All Invoices", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/invoices?page=1&limit=20&status=&customer=", "host": ["{{base_url}}"], "path": ["invoices"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }, { "key": "status", "value": "" }, { "key": "customer", "value": "" }] } }, "response": [] },
+        { "name": "Get Invoice by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/invoices/:id", "host": ["{{base_url}}"], "path": ["invoices", ":id"] } }, "response": [] },
+        { "name": "Update Invoice", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"issued\"\n}" }, "url": { "raw": "{{base_url}}/invoices/:id", "host": ["{{base_url}}"], "path": ["invoices", ":id"] } }, "response": [] },
+        { "name": "Delete Invoice", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/invoices/:id", "host": ["{{base_url}}"], "path": ["invoices", ":id"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        { "name": "Create Payment", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"transactionId\": \"TXN-001\",\n  \"referenceType\": \"invoice\",\n  \"referenceId\": \"invoice_id\",\n  \"amount\": 500,\n  \"paymentMethod\": \"bank_transfer\",\n  \"customer\": \"customer_id\"\n}" }, "url": { "raw": "{{base_url}}/payments", "host": ["{{base_url}}"], "path": ["payments"] } }, "response": [] },
+        { "name": "Get All Payments", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/payments?page=1&limit=20&status=&method=", "host": ["{{base_url}}"], "path": ["payments"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }, { "key": "status", "value": "" }, { "key": "method", "value": "" }] } }, "response": [] },
+        { "name": "Get Payment by Transaction ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/payments/transaction/:transactionId", "host": ["{{base_url}}"], "path": ["payments", "transaction", ":transactionId"] } }, "response": [] },
+        { "name": "Get Payment by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/payments/:id", "host": ["{{base_url}}"], "path": ["payments", ":id"] } }, "response": [] },
+        { "name": "Update Payment", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"notes\": \"Payment received\"\n}" }, "url": { "raw": "{{base_url}}/payments/:id", "host": ["{{base_url}}"], "path": ["payments", ":id"] } }, "response": [] },
+        { "name": "Update Payment Status", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"completed\"\n}" }, "url": { "raw": "{{base_url}}/payments/:id/status", "host": ["{{base_url}}"], "path": ["payments", ":id", "status"] } }, "response": [] },
+        { "name": "Verify Payment", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"transactionId\": \"TXN-001\"\n}" }, "url": { "raw": "{{base_url}}/payments/:id/verify", "host": ["{{base_url}}"], "path": ["payments", ":id", "verify"] } }, "response": [] },
+        { "name": "Refund Payment", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Customer request\"\n}" }, "url": { "raw": "{{base_url}}/payments/:id/refund", "host": ["{{base_url}}"], "path": ["payments", ":id", "refund"] } }, "response": [] },
+        { "name": "Get Payment Summary by Status", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/payments/summary/by-status", "host": ["{{base_url}}"], "path": ["payments", "summary", "by-status"] } }, "response": [] },
+        { "name": "Delete Payment", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/payments/:id", "host": ["{{base_url}}"], "path": ["payments", ":id"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Returns",
+      "item": [
+        { "name": "Create Return", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"salesOrder\": \"sales_order_id\",\n  \"customer\": \"customer_id\",\n  \"items\": [{\n    \"product\": \"product_id\",\n    \"quantity\": 1,\n    \"reason\": \"defective\"\n  }],\n  \"notes\": \"Defective item\"\n}" }, "url": { "raw": "{{base_url}}/returns", "host": ["{{base_url}}"], "path": ["returns"] } }, "response": [] },
+        { "name": "Get All Returns", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/returns?page=1&limit=20", "host": ["{{base_url}}"], "path": ["returns"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }, "response": [] },
+        { "name": "Get Return by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/returns/:id", "host": ["{{base_url}}"], "path": ["returns", ":id"] } }, "response": [] },
+        { "name": "Update Return", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"approved\"\n}" }, "url": { "raw": "{{base_url}}/returns/:id", "host": ["{{base_url}}"], "path": ["returns", ":id"] } }, "response": [] },
+        { "name": "Delete Return", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/returns/:id", "host": ["{{base_url}}"], "path": ["returns", ":id"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Discounts",
+      "item": [
+        { "name": "Create Discount", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Summer Sale\",\n  \"code\": \"SUMMER20\",\n  \"type\": \"percentage\",\n  \"value\": 20,\n  \"validFrom\": \"2025-06-01\",\n  \"validUntil\": \"2025-08-31\",\n  \"minOrderAmount\": 100\n}" }, "url": { "raw": "{{base_url}}/discounts", "host": ["{{base_url}}"], "path": ["discounts"] } }, "response": [] },
+        { "name": "Get All Discounts", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/discounts?page=1&limit=20", "host": ["{{base_url}}"], "path": ["discounts"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }, "response": [] },
+        { "name": "Get Discount by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/discounts/:id", "host": ["{{base_url}}"], "path": ["discounts", ":id"] } }, "response": [] },
+        { "name": "Get Discount by Code", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/discounts/code/:code", "host": ["{{base_url}}"], "path": ["discounts", "code", ":code"] } }, "response": [] },
+        { "name": "Update Discount", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"value\": 25\n}" }, "url": { "raw": "{{base_url}}/discounts/:id", "host": ["{{base_url}}"], "path": ["discounts", ":id"] } }, "response": [] },
+        { "name": "Apply Discount", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"orderAmount\": 150\n}" }, "url": { "raw": "{{base_url}}/discounts/apply/:code", "host": ["{{base_url}}"], "path": ["discounts", "apply", ":code"] } }, "response": [] },
+        { "name": "Apply Discount Bulk", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"codes\": [\"SUMMER20\"],\n  \"orderAmount\": 200\n}" }, "url": { "raw": "{{base_url}}/discounts/apply-bulk", "host": ["{{base_url}}"], "path": ["discounts", "apply-bulk"] } }, "response": [] },
+        { "name": "Toggle Discount", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/discounts/:id/toggle", "host": ["{{base_url}}"], "path": ["discounts", ":id", "toggle"] } }, "response": [] },
+        { "name": "Delete Discount", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/discounts/:id", "host": ["{{base_url}}"], "path": ["discounts", ":id"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Tax",
+      "item": [
+        { "name": "Create Tax", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"VAT\",\n  \"code\": \"VAT-10\",\n  \"rate\": 10,\n  \"type\": \"percentage\",\n  \"isActive\": true\n}" }, "url": { "raw": "{{base_url}}/tax", "host": ["{{base_url}}"], "path": ["tax"] } }, "response": [] },
+        { "name": "Get All Tax", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/tax?page=1&limit=20", "host": ["{{base_url}}"], "path": ["tax"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }, "response": [] },
+        { "name": "Get Active Tax", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/tax/active/all", "host": ["{{base_url}}"], "path": ["tax", "active", "all"] } }, "response": [] },
+        { "name": "Get Tax by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/tax/:id", "host": ["{{base_url}}"], "path": ["tax", ":id"] } }, "response": [] },
+        { "name": "Get Tax by Name", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/tax/by-name/:name", "host": ["{{base_url}}"], "path": ["tax", "by-name", ":name"] } }, "response": [] },
+        { "name": "Get Tax by Code", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/tax/by-code/:code", "host": ["{{base_url}}"], "path": ["tax", "by-code", ":code"] } }, "response": [] },
+        { "name": "Update Tax", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"rate\": 12\n}" }, "url": { "raw": "{{base_url}}/tax/:id", "host": ["{{base_url}}"], "path": ["tax", ":id"] } }, "response": [] },
+        { "name": "Calculate Tax", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"amount\": 100,\n  \"taxId\": \"tax_id\"\n}" }, "url": { "raw": "{{base_url}}/tax/calculate", "host": ["{{base_url}}"], "path": ["tax", "calculate"] } }, "response": [] },
+        { "name": "Toggle Tax", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/tax/:id/toggle", "host": ["{{base_url}}"], "path": ["tax", ":id", "toggle"] } }, "response": [] },
+        { "name": "Delete Tax", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/tax/:id", "host": ["{{base_url}}"], "path": ["tax", ":id"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Pricing",
+      "item": [
+        { "name": "Create Pricing", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"productId\": \"product_id\",\n  \"basePrice\": 100,\n  \"costPrice\": 80,\n  \"isActive\": true\n}" }, "url": { "raw": "{{base_url}}/pricing", "host": ["{{base_url}}"], "path": ["pricing"] } }, "response": [] },
+        { "name": "Get All Pricing", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/pricing?page=1&limit=20", "host": ["{{base_url}}"], "path": ["pricing"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }, "response": [] },
+        { "name": "Get Pricing by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/pricing/:id", "host": ["{{base_url}}"], "path": ["pricing", ":id"] } }, "response": [] },
+        { "name": "Get Pricing by Product", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/pricing/product/:productId", "host": ["{{base_url}}"], "path": ["pricing", "product", ":productId"] } }, "response": [] },
+        { "name": "Update Pricing", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"basePrice\": 110,\n  \"sellingPrice\": 120\n}" }, "url": { "raw": "{{base_url}}/pricing/:id", "host": ["{{base_url}}"], "path": ["pricing", ":id"] } }, "response": [] },
+        { "name": "Get Price", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"quantity\": 5\n}" }, "url": { "raw": "{{base_url}}/pricing/get-price/:productId", "host": ["{{base_url}}"], "path": ["pricing", "get-price", ":productId"] } }, "response": [] },
+        { "name": "Get Multiple Prices", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"productIds\": [\"product_id_1\", \"product_id_2\"],\n  \"quantity\": 1\n}" }, "url": { "raw": "{{base_url}}/pricing/get-multiple-prices", "host": ["{{base_url}}"], "path": ["pricing", "get-multiple-prices"] } }, "response": [] },
+        { "name": "Calculate Margin", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/pricing/:id/calculate-margin", "host": ["{{base_url}}"], "path": ["pricing", ":id", "calculate-margin"] } }, "response": [] },
+        { "name": "Bulk Update Pricing", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"productIds\": [\"id1\", \"id2\"],\n  \"percentage\": 10\n}" }, "url": { "raw": "{{base_url}}/pricing/bulk/update", "host": ["{{base_url}}"], "path": ["pricing", "bulk", "update"] } }, "response": [] },
+        { "name": "Toggle Pricing", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/pricing/:id/toggle", "host": ["{{base_url}}"], "path": ["pricing", ":id", "toggle"] } }, "response": [] },
+        { "name": "Delete Pricing", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/pricing/:id", "host": ["{{base_url}}"], "path": ["pricing", ":id"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Expenses",
+      "item": [
+        { "name": "Create Expense", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"category\": \"utilities\",\n  \"amount\": 500,\n  \"description\": \"Office electricity\",\n  \"date\": \"2025-02-01\",\n  \"vendor\": \"Power Co\"\n}" }, "url": { "raw": "{{base_url}}/expenses", "host": ["{{base_url}}"], "path": ["expenses"] } }, "response": [] },
+        { "name": "Get All Expenses", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/expenses?page=1&limit=20&category=&startDate=&endDate=", "host": ["{{base_url}}"], "path": ["expenses"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }, "response": [] },
+        { "name": "Get Expense by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/expenses/:id", "host": ["{{base_url}}"], "path": ["expenses", ":id"] } }, "response": [] },
+        { "name": "Update Expense", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"amount\": 550\n}" }, "url": { "raw": "{{base_url}}/expenses/:id", "host": ["{{base_url}}"], "path": ["expenses", ":id"] } }, "response": [] },
+        { "name": "Update Expense Status", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"approved\"\n}" }, "url": { "raw": "{{base_url}}/expenses/:id/status", "host": ["{{base_url}}"], "path": ["expenses", ":id", "status"] } }, "response": [] },
+        { "name": "Approve Expense", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/expenses/:id/approve", "host": ["{{base_url}}"], "path": ["expenses", ":id", "approve"] } }, "response": [] },
+        { "name": "Reject Expense", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/expenses/:id/reject", "host": ["{{base_url}}"], "path": ["expenses", ":id", "reject"] } }, "response": [] },
+        { "name": "Pay Expense", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/expenses/:id/pay", "host": ["{{base_url}}"], "path": ["expenses", ":id", "pay"] } }, "response": [] },
+        { "name": "Get Expense Summary Total", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/expenses/summary/total?startDate=&endDate=", "host": ["{{base_url}}"], "path": ["expenses", "summary", "total"] } }, "response": [] },
+        { "name": "Get Expense Summary by Category", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/expenses/summary/by-category?startDate=&endDate=", "host": ["{{base_url}}"], "path": ["expenses", "summary", "by-category"] } }, "response": [] },
+        { "name": "Delete Expense", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/expenses/:id", "host": ["{{base_url}}"], "path": ["expenses", ":id"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Audit Logs",
+      "item": [
+        { "name": "Get All Audit Logs", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/audit-logs?page=1&limit=20&action=&entity=", "host": ["{{base_url}}"], "path": ["audit-logs"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }, "response": [] },
+        { "name": "Get Audit Log by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/audit-logs/:id", "host": ["{{base_url}}"], "path": ["audit-logs", ":id"] } }, "response": [] },
+        { "name": "Get Audit Logs by User", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/audit-logs/user/:userId", "host": ["{{base_url}}"], "path": ["audit-logs", "user", ":userId"] } }, "response": [] },
+        { "name": "Get Resource Trail", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/audit-logs/resource/:resourceId/trail", "host": ["{{base_url}}"], "path": ["audit-logs", "resource", ":resourceId", "trail"] } }, "response": [] },
+        { "name": "Get Resource Change History", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/audit-logs/resource/:resourceId/history", "host": ["{{base_url}}"], "path": ["audit-logs", "resource", ":resourceId", "history"] } }, "response": [] },
+        { "name": "Get User Activity", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/audit-logs/user/:userId/activity?days=7", "host": ["{{base_url}}"], "path": ["audit-logs", "user", ":userId", "activity"], "query": [{ "key": "days", "value": "7" }] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        { "name": "Generate Report", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"reportType\": \"sales\",\n  \"startDate\": \"2025-01-01\",\n  \"endDate\": \"2025-02-28\"\n}" }, "url": { "raw": "{{base_url}}/reports/generate", "host": ["{{base_url}}"], "path": ["reports", "generate"] } }, "response": [] },
+        { "name": "Get Sales Report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/reports/sales?startDate=2025-01-01&endDate=2025-02-28", "host": ["{{base_url}}"], "path": ["reports", "sales"], "query": [{ "key": "startDate", "value": "2025-01-01" }, { "key": "endDate", "value": "2025-02-28" }] } }, "response": [] },
+        { "name": "Get Purchases Report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/reports/purchases?startDate=2025-01-01&endDate=2025-02-28", "host": ["{{base_url}}"], "path": ["reports", "purchases"], "query": [{ "key": "startDate", "value": "2025-01-01" }, { "key": "endDate", "value": "2025-02-28" }] } }, "response": [] },
+        { "name": "Get Inventory Report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/reports/inventory?warehouseId=", "host": ["{{base_url}}"], "path": ["reports", "inventory"], "query": [{ "key": "warehouseId", "value": "" }] } }, "response": [] },
+        { "name": "Get Revenue Report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/reports/revenue?startDate=2025-01-01&endDate=2025-02-28", "host": ["{{base_url}}"], "path": ["reports", "revenue"] } }, "response": [] },
+        { "name": "Get Profit Loss Report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/reports/profit-loss?startDate=2025-01-01&endDate=2025-02-28", "host": ["{{base_url}}"], "path": ["reports", "profit-loss"] } }, "response": [] },
+        { "name": "Get Expenses Report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/reports/expenses?startDate=2025-01-01&endDate=2025-02-28", "host": ["{{base_url}}"], "path": ["reports", "expenses"] } }, "response": [] },
+        { "name": "Get Product Performance Report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/reports/product-performance?startDate=2025-01-01&endDate=2025-02-28", "host": ["{{base_url}}"], "path": ["reports", "product-performance"] } }, "response": [] },
+        { "name": "Get Customer Analysis Report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/reports/customer-analysis?startDate=2025-01-01&endDate=2025-02-28", "host": ["{{base_url}}"], "path": ["reports", "customer-analysis"] } }, "response": [] },
+        { "name": "Get Tax Summary Report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/reports/tax-summary?startDate=2025-01-01&endDate=2025-02-28", "host": ["{{base_url}}"], "path": ["reports", "tax-summary"] } }, "response": [] },
+        { "name": "Export Report", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }], "body": { "mode": "raw", "raw": "{\n  \"reportData\": {},\n  \"format\": \"json\"\n}" }, "url": { "raw": "{{base_url}}/reports/export", "host": ["{{base_url}}"], "path": ["reports", "export"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "Get Dashboard", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/dashboard?startDate=&endDate=&days=30", "host": ["{{base_url}}"], "path": ["dashboard"], "query": [{ "key": "days", "value": "30" }] } }, "response": [] },
+        { "name": "Get Key Metrics", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/dashboard/metrics?days=30", "host": ["{{base_url}}"], "path": ["dashboard", "metrics"], "query": [{ "key": "days", "value": "30" }] } }, "response": [] },
+        { "name": "Get Sales Overview", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/dashboard/sales", "host": ["{{base_url}}"], "path": ["dashboard", "sales"] } }, "response": [] },
+        { "name": "Get Inventory Overview", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/dashboard/inventory?warehouseId=", "host": ["{{base_url}}"], "path": ["dashboard", "inventory"] } }, "response": [] },
+        { "name": "Get Financial Metrics", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/dashboard/financial", "host": ["{{base_url}}"], "path": ["dashboard", "financial"] } }, "response": [] },
+        { "name": "Get Customer Metrics", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/dashboard/customers", "host": ["{{base_url}}"], "path": ["dashboard", "customers"] } }, "response": [] },
+        { "name": "Get Product Metrics", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/dashboard/products", "host": ["{{base_url}}"], "path": ["dashboard", "products"] } }, "response": [] },
+        { "name": "Get Operational Metrics", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/dashboard/operations", "host": ["{{base_url}}"], "path": ["dashboard", "operations"] } }, "response": [] },
+        { "name": "Get Alerts", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/dashboard/alerts", "host": ["{{base_url}}"], "path": ["dashboard", "alerts"] } }, "response": [] },
+        { "name": "Get Quick Stats", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": { "raw": "{{base_url}}/dashboard/quick-stats", "host": ["{{base_url}}"], "path": ["dashboard", "quick-stats"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] } }, "response": [] },
+        { "name": "Liveness", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/health/live", "host": ["{{base_url}}"], "path": ["health", "live"] } }, "response": [] },
+        { "name": "Readiness", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/health/ready", "host": ["{{base_url}}"], "path": ["health", "ready"] } }, "response": [] }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

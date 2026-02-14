@@ -1,0 +1,21 @@
+# Dependencies
+node_modules
+
+# Build
+dist
+build
+.next
+out
+
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Generated / vendored
+*.min.js
+*.min.css
+coverage
+
+# Postman (optional: remove if you want to format the collection)
+# postman_collection.json
